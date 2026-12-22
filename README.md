@@ -107,7 +107,7 @@ template:
 | --- | --- |
 | Grey screen with dashes | Is the device added in Home Assistant? Are the entity IDs right? |
 | Screen is upside down or sideways | Change `rotation` to 0, 90, 180 or 270 |
-| A thin strip in another colour along one edge | `offset_width` is missing or wrong. It was not in the first version of these files, and you can still see the strip on my red display in the photo. The Waveshare examples use 6, but on my two boards it has to be 8. Count the lines in the strip and add them |
+| A thin strip in another colour along one edge | `offset_width` is wrong for your board. The Waveshare examples use 6, my two boards need 8. Count the lines in the strip and add them |
 | Peak value is 1000 times too high | The display expects the forecast in kW, not W |
 | Text does not fit | Make the text shorter or the font `size` smaller |
 
