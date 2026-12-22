@@ -127,6 +127,6 @@ Did this save you some time? You can [buy me a coffee](https://buymeacoffee.com/
 
 ## Status
 
-The files here are a cleaned-up English version of what runs in my house. They pass the ESPHome 2026.12 and Home Assistant configuration checks, but I have not flashed them in exactly this form. If something is wrong, please open an issue.
+The files here are a cleaned-up English version of what runs in my house. They pass the ESPHome 2026.12 and Home Assistant configuration checks. If something is wrong, please open an issue.
 
 License: [MIT](LICENSE). Credits: Peak Power Forecast by [Epyon01P](https://github.com/Epyon01P/Peak-Power-Forecast). Not affiliated with Waveshare, HomeWizard or Marstek.
