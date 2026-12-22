@@ -104,6 +104,14 @@ template:
 
 An AMOLED screen that shows the same picture for months can burn in. Lower `brightness` to slow that down.
 
+## Based on and related projects
+
+- [Peak Power Forecast](https://github.com/Epyon01P/Peak-Power-Forecast) by Epyon01P: calculates the forecast that the peak display shows. You need it
+- [Peak Power Indicator](https://github.com/Epyon01P/Peak-Power-Indicator) by Epyon01P: the original green, amber and red peak light, with an LED ring. My peak display takes over the idea and the name, on a screen instead of LEDs
+- [ESPHome MIPI SPI display driver](https://esphome.io/components/display/mipi_spi): drives the CO5300 screen
+- [Forum topic about the CO5300 in ESPHome](https://community.home-assistant.io/t/esphome-mipi-spi-display-configuration-for-co5300/970359): helpful for the similar 1.43 inch board
+- [Omnibattery](https://github.com/ffunes/omnibattery) by ffunes: gives me the battery values. Any other battery integration works too
+
 ## Photos
 
 <!-- Add photos to the images folder (see images/README.md), then remove the comment marks:
