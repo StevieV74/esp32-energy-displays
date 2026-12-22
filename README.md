@@ -2,10 +2,18 @@
 
 Two small always-on displays that show your energy situation at a glance. The whole screen changes colour, so you can read it from across the room.
 
+![Both displays in the front of an oak phone holder](images/displays-front.jpg)
+
+*Mine are built into a phone holder and charging box that I made from a piece of an old oak cupboard.*
+
 | Display | Shows | Colour |
 | --- | --- | --- |
 | **Peak Power Indicator** | Power at the meter now, forecast of this quarter-hour's peak, today's import and export | Green, orange above the warning level, red above the critical level |
 | **Battery SOC** | State of charge, charging or discharging power, energy stored | Green from 60 %, orange from 40 %, red below |
+
+<img src="images/peak-indicator.jpg" width="300" alt="Peak Power Indicator, green"> <img src="images/battery-soc.jpg" width="300" alt="Battery SOC, red at 20 %">
+
+The photos show my own Dutch version, the files here show English texts.
 
 **Why a peak indicator?** In Flanders, part of your electricity bill depends on your highest quarter-hour average each month (*capaciteitstarief*). When the screen turns orange, wait before you switch on the oven.
 
@@ -29,7 +37,7 @@ flowchart LR
 | --- | --- |
 | [Waveshare ESP32-C6-Touch-AMOLED-1.32](https://docs.waveshare.com/ESP32-C6-Touch-AMOLED-1.32) | One per display. Round, 466 x 466 pixels, CO5300 driver |
 | USB-C cable and 5 V charger | Power |
-| Something to put them in | Mine are built into an oak charging box |
+| Something to put them in | Mine are in an upcycled oak phone holder, see the photo above |
 
 You also need Home Assistant with ESPHome Device Builder, and sensors for your meter and battery. My setup: a HomeWizard P1 meter and Marstek Venus batteries, but the displays read ordinary Home Assistant sensors, so other brands work too.
 
@@ -111,14 +119,6 @@ An AMOLED screen that shows the same picture for months can burn in. Lower `brig
 - [ESPHome MIPI SPI display driver](https://esphome.io/components/display/mipi_spi): drives the CO5300 screen
 - [Forum topic about the CO5300 in ESPHome](https://community.home-assistant.io/t/esphome-mipi-spi-display-configuration-for-co5300/970359): helpful for the similar 1.43 inch board
 - [Omnibattery](https://github.com/ffunes/omnibattery) by ffunes: gives me the battery values. Any other battery integration works too
-
-## Photos
-
-<!-- Add photos to the images folder (see images/README.md), then remove the comment marks:
-![Both displays](images/displays-front.jpg)
-![Peak Power Indicator, orange](images/peak-orange.jpg)
--->
-Photos will follow.
 
 ## Support
 
