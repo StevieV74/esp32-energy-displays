@@ -57,7 +57,7 @@ You do not have to connect these. They are listed for anyone who adapts the conf
 
 ### 1. Peak Power Forecast (only for the peak display)
 
-1. Install [Peak Power Forecast](https://github.com/Epyon01P/Peak-Power-Forecast) by Epyon01P through HACS, as a custom repository.
+1. Install [Peak Power Forecast](https://github.com/Epyon01P/Peak-Power-Forecast) by Epyon01P through the Marketplace: **Settings > Marketplace > Add from link**, then paste its GitHub address. Before Home Assistant 2026.11 the Marketplace was called HACS.
 2. Add the integration and choose the sensor of your meter with the running quarter-hour average.
 3. Set the warning and critical levels. I use 2.0 and 2.5 kW, because 2.5 kW is the minimum that is billed in Flanders.
 
