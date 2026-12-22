@@ -1,0 +1,11 @@
+# Home Assistant package, only needed if you do not have daily import/export sensors yet.
+# Copy to /config/packages/daily_grid_meters.yaml
+utility_meter:
+  your_grid_import_today:
+    name: Your grid import today
+    source: sensor.your_total_grid_import_kwh   # <<< FILL IN: total import counter of your meter
+    cycle: daily
+  your_grid_export_today:
+    name: Your grid export today
+    source: sensor.your_total_grid_export_kwh   # <<< FILL IN: total export counter of your meter
+    cycle: daily

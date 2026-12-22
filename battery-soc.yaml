@@ -1,0 +1,154 @@
+# ESPHome: home battery state of charge
+# Board: Waveshare ESP32-C6-Touch-AMOLED-1.32 (round 466 x 466 AMOLED)
+# Search for "FILL IN": every line you have to change has that marker.
+
+substitutions:
+  name: "battery-soc"
+  friendly_name: "Battery SOC"
+
+  # Entities from your own Home Assistant
+  soc_entity_id: "sensor.your_battery_soc"              # <<< FILL IN: state of charge in %
+  power_entity_id: "sensor.your_battery_power"          # <<< FILL IN: W, + = charging, - = discharging
+  stored_entity_id: "sensor.your_battery_stored_energy" # <<< FILL IN: kWh in the battery now
+  capacity_entity_id: "sensor.your_battery_capacity"    # <<< FILL IN: kWh total capacity
+
+  # Colour bands in %: green from green_from, orange from orange_from, red below that
+  green_from: "60"
+  orange_from: "40"
+
+  # Texts on the screen, change them to your own language
+  text_title: "BATTERY"
+  text_charging: "CHARGING"
+  text_discharging: "DISCHARGING"
+  text_idle: "IDLE"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret battery_soc_api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "${friendly_name}"
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+# QSPI bus to the CO5300 AMOLED panel. Pins come from the official Waveshare schematic.
+spi:
+  clk_pin: GPIO18
+  type: quad
+  data_pins:
+    - GPIO19   # SIO0
+    - GPIO20   # SI1
+    - GPIO10   # SI2
+    - GPIO11   # SI3
+
+# Fonts are downloaded from Google Fonts while compiling.
+font:
+  - file: "gfonts://Roboto"
+    id: font_soc
+    size: 90
+  - file: "gfonts://Roboto"
+    id: font_label
+    size: 26
+  - file: "gfonts://Roboto"
+    id: font_mid
+    size: 38
+  - file: "gfonts://Roboto"
+    id: font_info
+    size: 40
+
+display:
+  - platform: mipi_spi
+    id: amoled_display
+    model: CO5300
+    cs_pin: GPIO22      # LCD_CS
+    reset_pin: GPIO21   # LCD_RESET
+    bus_mode: quad
+    dimensions:
+      width: 466
+      height: 466
+    color_order: rgb
+    brightness: 200     # 0-255
+    data_rate: 40MHz
+    rotation: 90        # 0, 90, 180 or 270: depends on how you mount the board
+    update_interval: 10s
+    lambda: |-
+      float soc = id(battery_soc).state;
+      float pwr = id(battery_power).state;
+      float stored = id(stored_energy).state;
+      float cap = id(capacity).state;
+
+      Color bg = Color(150, 150, 150);  // grey: no value yet
+      if (!isnan(soc)) {
+        if (soc >= ${green_from}) bg = Color(0, 180, 60);
+        else if (soc >= ${orange_from}) bg = Color(255, 140, 0);
+        else bg = Color(220, 30, 30);
+      }
+
+      it.fill(bg);
+
+      // Black or white text, depending on how light the background is
+      float lum = (0.299f * bg.r + 0.587f * bg.g + 0.114f * bg.b) / 255.0f;
+      Color fg = lum > 0.6f ? Color(0, 0, 0) : Color(255, 255, 255);
+      char buf[40];
+
+      it.print(233, 85, id(font_label), fg, TextAlign::CENTER, "${text_title}");
+      const char *status = "${text_idle}";
+      if (!isnan(pwr) && pwr > 20.0f) status = "${text_charging}";
+      if (!isnan(pwr) && pwr < -20.0f) status = "${text_discharging}";
+      it.print(233, 132, id(font_label), fg, TextAlign::CENTER, status);
+
+      if (isnan(soc)) snprintf(buf, sizeof(buf), "-- %%");
+      else snprintf(buf, sizeof(buf), "%.0f %%", soc);
+      it.print(233, 220, id(font_soc), fg, TextAlign::CENTER, buf);
+
+      if (isnan(pwr)) snprintf(buf, sizeof(buf), "-- W");
+      else snprintf(buf, sizeof(buf), "%s%.0f W", pwr > 20.0f ? "+" : (pwr < -20.0f ? "-" : ""), fabsf(pwr));
+      it.print(233, 300, id(font_mid), fg, TextAlign::CENTER, buf);
+
+      if (isnan(stored) || isnan(cap)) snprintf(buf, sizeof(buf), "-- kWh");
+      else snprintf(buf, sizeof(buf), "%.1f / %.1f kWh", stored, cap);
+      it.print(233, 356, id(font_info), fg, TextAlign::CENTER, buf);
+
+sensor:
+  - platform: homeassistant
+    id: battery_soc
+    entity_id: ${soc_entity_id}
+    internal: true
+    on_value:
+      then:
+        - component.update: amoled_display
+
+  - platform: homeassistant
+    id: battery_power
+    entity_id: ${power_entity_id}
+    internal: true
+
+  - platform: homeassistant
+    id: stored_energy
+    entity_id: ${stored_entity_id}
+    internal: true
+
+  - platform: homeassistant
+    id: capacity
+    entity_id: ${capacity_entity_id}
+    internal: true
